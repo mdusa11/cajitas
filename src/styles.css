@@ -1,0 +1,193 @@
+/* Mosaico de regalos envueltos sobre terciopelo vino; puerta verde de entrada. Una sola apariencia oscura a propósito. */
+:root {
+  --vino: #2A0A10; --vino-2: #3D1018; --vino-3: #5A1722;
+  --rojo: #E2463A; --rojo-osc: #B92F26;
+  --crema: #F4EDE2; --crema-osc: #E3D7C5;
+  --oro: #D9A93E; --oro-cl: #F3D27A; --oro-osc: #9E7420;
+  --pino: #123B2A;
+  --tinta: #FBF6EE; --tinta-2: #D8C3B4;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, sans-serif;
+  --firma: "Instrument Serif", Georgia, serif;
+  --gap: 12px; --cols: 6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html, body { margin: 0; min-height: 100%; overflow-x: clip }
+body {
+  background-color: var(--vino);
+  background-image: radial-gradient(rgba(243, 210, 122, .12) 1px, transparent 1.6px), radial-gradient(ellipse at 50% 0%, #4A1420 0%, transparent 60%);
+  background-size: 22px 22px, 100% 100%;
+  color: var(--tinta); font-family: var(--texto); font-size: 15px;
+  -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+}
+button { font: inherit; color: inherit }
+.nieve, .confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.nieve { z-index: 0 }
+.confeti { z-index: 45 }
+.estrellas { position: fixed; inset: 0; pointer-events: none; z-index: 0 }
+.estrellas span { position: absolute; background: var(--oro-cl); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%) }
+.eyebrow { font: 700 11px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--oro-cl) }
+
+/* ---------- Puerta ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
+  background-color: var(--pino);
+  background-image: radial-gradient(rgba(243, 210, 122, .16) 1px, transparent 1.6px), radial-gradient(ellipse at 50% 60%, #1D5A3F 0%, transparent 65%);
+  background-size: 22px 22px, 100% 100%;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.intro-in { display: grid; justify-items: center; gap: 18px; text-align: center }
+.intro h2 { margin: 0; font: 800 clamp(28px, 7vw, 46px)/1.02 var(--display); color: #CFE7D6; text-wrap: balance; max-width: 12ch }
+.puerta {
+  position: relative; width: min(230px, 60vw); aspect-ratio: 3/4.1; cursor: pointer; border: 0; padding: 0; background: none;
+  margin-top: 8px; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45));
+}
+.puerta:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 18px; border-radius: 20px }
+.marco { position: absolute; inset: -12px; border-radius: 50% 50% 16px 16px / 36% 36% 16px 16px; background: var(--crema); box-shadow: inset 0 -6px 0 var(--crema-osc) }
+.hueco { position: absolute; inset: 0; border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px; overflow: hidden; background: var(--oro-osc) }
+.luz { position: absolute; inset: -30%; background: radial-gradient(circle at 50% 50%, #FFF8E0 0%, var(--oro-cl) 25%, var(--oro) 50%, transparent 75%) }
+.luz::after { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(rgba(255, 255, 255, .4) 0 6deg, transparent 6deg 18deg); animation: girar 14s linear infinite; mix-blend-mode: screen }
+.hoja { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--rojo); box-shadow: inset 0 0 0 6px var(--rojo-osc); backface-visibility: hidden }
+.hoja.izq { left: 0; transform-origin: left center; border-radius: 999px 0 0 0 / 60% 0 0 0 }
+.hoja.der { right: 0; transform-origin: right center; border-radius: 0 999px 0 0 / 0 60% 0 0 }
+.tabla { position: absolute; left: 16%; right: 16%; top: 44%; bottom: 9%; border: 3px solid var(--rojo-osc); border-radius: 6px }
+.perilla { position: absolute; top: 62%; width: 10px; height: 10px; border-radius: 50%; background: var(--oro-cl); box-shadow: 0 1px 0 var(--oro-osc) }
+.izq .perilla { right: 9px } .der .perilla { left: 9px }
+.corona { position: absolute; left: 27%; top: 18%; width: 46% }
+.letrero {
+  position: absolute; left: 50%; top: 47%; translate: -50% 0; background: var(--crema); color: var(--vino);
+  font: italic 400 clamp(17px, 4.6vw, 22px)/1 var(--firma); padding: 7px 14px 8px; border-radius: 4px;
+  box-shadow: 0 2px 0 var(--crema-osc); white-space: nowrap; max-width: 88%; overflow: hidden; text-overflow: ellipsis
+}
+.pista { font: 500 13px/1.3 var(--texto); color: #A9CDB6; display: flex; gap: 8px; align-items: center }
+.pista i { width: 8px; height: 8px; border-radius: 50%; background: var(--oro-cl); animation: latido 1.4s ease-in-out infinite }
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: .6 } 50% { transform: scale(1.6); opacity: 1 } }
+@keyframes girar { to { transform: rotate(1turn) } }
+
+/* ---------- Página ---------- */
+.pagina {
+  position: relative; z-index: 1; max-width: 1060px; margin: 0 auto;
+  padding-block: max(40px, calc(env(safe-area-inset-top) + 28px)) 32px;
+  padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
+}
+.cabeza { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: clamp(30px, 5vw, 48px) }
+.nombre { margin: 0; font: 800 clamp(58px, 15vw, 136px)/.92 var(--display); letter-spacing: -.035em; color: var(--tinta); text-wrap: balance; cursor: default }
+.nombre span { display: inline-block }
+.carta { margin: 4px 0 0; max-width: 46ch; color: var(--tinta-2); line-height: 1.55; text-wrap: pretty }
+.firma { font: italic 400 24px/1.1 var(--firma); color: var(--oro-cl) }
+.estado { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; font: 500 13px/1.2 var(--texto); color: var(--tinta-2) }
+.progreso { display: flex; align-items: center; gap: 10px }
+.barra { width: 150px; height: 9px; border-radius: 99px; background: var(--vino-3); overflow: hidden }
+.barra b { display: block; height: 100%; width: 0; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--rojo) 0 6px, var(--crema) 6px 12px); background-size: 34px 100%; animation: avanza 1s linear infinite }
+@keyframes avanza { to { background-position: 34px 0 } }
+.cuenta { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 700 }
+.chip { padding: 8px 13px; border-radius: 99px; background: var(--vino-2); border: 1px solid var(--vino-3); font-variant-numeric: tabular-nums }
+.chip.listo { background: var(--oro); color: var(--vino); border-color: var(--oro-cl); font-weight: 700; box-shadow: 0 0 0 0 rgba(243, 210, 122, .6); animation: pulso 2s infinite }
+@keyframes pulso { 70% { box-shadow: 0 0 0 12px rgba(243, 210, 122, 0) } 100% { box-shadow: 0 0 0 0 rgba(243, 210, 122, 0) } }
+
+.mosaico-wrap { container-type: inline-size }
+.mosaico {
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap); grid-auto-flow: dense;
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+}
+@media (max-width: 640px) { :root { --cols: 4; --gap: 9px } }
+
+/* ---------- Regalo ---------- */
+.regalo {
+  --wrap: var(--rojo); --wrap2: var(--rojo-osc); --rib: var(--crema); --rib2: var(--crema-osc);
+  --room: 15cqmin; --lid: 21cqmin;
+  position: relative; container-type: size; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; min-width: 0;
+}
+.regalo:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 4px; border-radius: 10px }
+.regalo.w2 { grid-column: span 2 } .regalo.h2 { grid-row: span 2 }
+.c-crema { --wrap: var(--crema); --wrap2: var(--crema-osc); --rib: var(--rojo); --rib2: var(--rojo-osc) }
+.c-vino { --wrap: #6A1B28; --wrap2: #4A111B; --rib: var(--oro); --rib2: var(--oro-osc) }
+.c-pino { --wrap: #1C5A3E; --wrap2: #123B2A; --rib: var(--crema); --rib2: var(--crema-osc) }
+.c-oro { --wrap: var(--oro); --wrap2: var(--oro-osc); --rib: var(--crema); --rib2: var(--crema-osc) }
+
+.sombra { position: absolute; left: 8%; right: 8%; bottom: -5px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(6px) }
+.cuerpo {
+  position: absolute; top: calc(var(--room) + var(--lid) - 3px); bottom: 0; left: 5%; right: 5%;
+  border-radius: 2px 2px 9px 9px; background-color: var(--wrap); overflow: hidden;
+  box-shadow: inset 0 -6px 0 var(--wrap2), inset 0 10px 10px -6px rgba(0, 0, 0, .3);
+}
+.tapa {
+  position: absolute; top: var(--room); height: var(--lid); left: 0; right: 0; border-radius: 7px;
+  background-color: var(--wrap); box-shadow: inset 0 -5px 0 var(--wrap2), 0 5px 8px -3px rgba(0, 0, 0, .35); z-index: 2;
+}
+.tapa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .06) }
+.cinta { position: absolute; top: 0; bottom: 0; left: 50%; width: 15cqmin; translate: -50% 0; background: var(--rib); box-shadow: inset -3px 0 0 var(--rib2) }
+.mono { position: absolute; left: 50%; top: calc(var(--room) - 8cqmin); width: 52cqmin; margin-left: -26cqmin; z-index: 3; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .3)) }
+.mono svg { display: block; width: 100%; overflow: visible }
+.tag { position: absolute; left: 8cqmin; top: calc(var(--room) + var(--lid) + 7cqmin); z-index: 2; font: 700 9px/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; color: var(--vino); background: var(--crema); padding: 4px 6px; border-radius: 3px; rotate: -4deg }
+
+.p-puntos .cuerpo, .p-puntos .tapa { background-image: radial-gradient(color-mix(in srgb, var(--rib) 55%, transparent) 2px, transparent 2.6px); background-size: 16px 16px }
+.p-rayas .cuerpo, .p-rayas .tapa { background-image: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--wrap2) 75%, transparent) 9px 15px) }
+.p-estrellas .cuerpo, .p-estrellas .tapa { background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--rib) 50%, transparent) 0 1.6px, transparent 2px), radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--rib) 40%, transparent) 0 1.2px, transparent 1.6px); background-size: 22px 22px }
+.c-oro .cuerpo, .c-oro .tapa { background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .5) 45%, transparent 60%), radial-gradient(color-mix(in srgb, var(--oro-cl) 85%, transparent) 2px, transparent 2.6px); background-size: 260% 100%, 16px 16px; animation: brillo 4.5s ease-in-out infinite }
+@keyframes brillo { 0%, 55% { background-position: 120% 0, 0 0 } 100% { background-position: -40% 0, 0 0 } }
+
+.destello, .rayitos { position: absolute; left: 50%; top: 40%; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; z-index: 4 }
+.destello { background: radial-gradient(circle, rgba(255, 246, 214, .95), rgba(243, 210, 122, .6) 30%, transparent 62%) }
+.rayitos { background: repeating-conic-gradient(rgba(243, 210, 122, .85) 0 5deg, transparent 5deg 20deg); mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%) }
+
+/* Abierta */
+.regalo.abierta .cuerpo { box-shadow: inset 0 -6px 0 var(--wrap2), inset 0 18px 16px -8px rgba(0, 0, 0, .55) }
+.regalo.abierta .cinta { opacity: .5 }
+.interior { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2cqmin; background: rgba(42, 10, 16, .58) }
+.num { display: block; font: 800 36cqmin/.9 var(--display); letter-spacing: -.04em; color: var(--oro-cl); font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 var(--oro-osc), 0 0 24px rgba(243, 210, 122, .5) }
+.cuando { font: 700 max(9px, 6cqmin)/1 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: var(--crema) }
+.brillo { position: absolute; left: 10%; right: 10%; top: 0; height: calc(var(--room) + var(--lid) + 6px); background: radial-gradient(ellipse at 50% 100%, rgba(243, 210, 122, .7), transparent 70%); pointer-events: none; z-index: 1 }
+
+/* ---------- Tarjeta de sorpresa ---------- */
+.revela {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  background: rgba(20, 4, 8, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.tarjeta {
+  position: relative; width: min(390px, 100%); text-align: center; padding: 34px 26px 26px; border-radius: 24px;
+  background: var(--crema); color: var(--vino); overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 -6px 0 var(--crema-osc);
+}
+.tarjeta > :not(.rayos) { position: relative }
+.rayos { position: absolute; left: 50%; top: 40%; width: 680px; height: 680px; margin: -340px 0 0 -340px; background: repeating-conic-gradient(rgba(217, 169, 62, .22) 0 9deg, transparent 9deg 22deg); border-radius: 50%; pointer-events: none }
+.tarjeta .eyebrow { color: var(--rojo-osc) }
+.tarjeta h3 { margin: 6px 0 0; font: 700 22px/1.15 var(--display); text-wrap: balance }
+.tarjeta p { margin: 10px auto 0; max-width: 30ch; line-height: 1.5; color: #6B3A40 }
+.gran-wrap { position: relative; display: grid; place-items: center; margin: 10px 0 6px }
+.gran { font: 800 clamp(110px, 34vw, 170px)/1 var(--display); letter-spacing: -.05em; color: var(--rojo); font-variant-numeric: tabular-nums; text-shadow: 0 6px 0 var(--rojo-osc); height: 1em; display: grid; place-items: center }
+.gran.rueda { color: var(--vino-3); text-shadow: none }
+.carrete { display: block; height: 1em; overflow: hidden; mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) }
+.tira { display: flex; flex-direction: column }
+.tira span { height: 1em; line-height: 1em; display: block }
+.chispa { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; background: var(--oro); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%) }
+.nota { margin-top: 14px; padding: 12px 14px; background: #fff; border-radius: 12px; font: italic 400 21px/1.25 var(--firma); color: var(--vino); box-shadow: 0 2px 0 var(--crema-osc) }
+.btn { margin-top: 20px; border: 0; cursor: pointer; font: 700 15px/1 var(--texto); padding: 14px 24px; border-radius: 99px; background: var(--rojo); color: #fff; box-shadow: 0 4px 0 var(--rojo-osc) }
+.btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px }
+.btn.sec { background: var(--vino-3); box-shadow: 0 4px 0 var(--vino) }
+.botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap }
+
+/* ---------- Avisos ---------- */
+.aviso {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 46;
+  width: min(420px, calc(100% - 32px)); padding: 14px 18px; border-radius: 16px;
+  background: var(--crema); color: var(--vino); box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  display: flex; gap: 12px; align-items: center;
+}
+.aviso .ico { flex: none; width: 38px; height: 38px }
+.aviso b { display: block; font: 700 15px/1.2 var(--display) }
+.aviso span { font-size: 13px; color: #6B3A40; font-variant-numeric: tabular-nums }
+.sonido {
+  position: fixed; z-index: 55; top: calc(12px + env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--vino-3); background: var(--vino-2); color: var(--crema);
+  display: grid; place-items: center; cursor: pointer
+}
+.sonido svg { width: 20px; height: 20px }
+.sonido:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 2px }
+.pie { text-align: center; padding: 40px 0 8px; color: var(--tinta-2); font: italic 400 18px/1.3 var(--firma) }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important }
+}
