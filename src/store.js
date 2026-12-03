@@ -1,5 +1,5 @@
-export const N = 24
-const KEY = 'cajitas-sorpresa-v1'
+export const N = 14
+const KEY = id => `cajitas-v2-${id}`
 
 export const hoy = () => {
   const d = new Date()
@@ -23,13 +23,19 @@ export function revolver() {
   }
   return a
 }
-export function cargar() {
+export function cargar(id) {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY))
+    const s = JSON.parse(localStorage.getItem(KEY(id)))
     if (s && Array.isArray(s.orden) && s.orden.length === N && s.abiertas && typeof s.abiertas === 'object') return s
   } catch (e) {}
-  return { orden: revolver(), abiertas: {}, sonido: true }
+  return { orden: revolver(), abiertas: {} }
 }
-export function guardar(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)) } catch (e) {}
+export function guardar(id, s) {
+  try { localStorage.setItem(KEY(id), JSON.stringify(s)) } catch (e) {}
+}
+export function cargarSonido() {
+  try { return localStorage.getItem('cajitas-sonido') !== 'no' } catch (e) { return true }
+}
+export function guardarSonido(v) {
+  try { localStorage.setItem('cajitas-sonido', v ? 'si' : 'no') } catch (e) {}
 }

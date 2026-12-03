@@ -42,3 +42,34 @@ export const sonidos = {
   no: () => { tono(330, 0, 0.14, 'sine', 0.12); tono(262, 0.14, 0.2, 'sine', 0.12) },
   hover: () => tono(1800 + Math.random() * 400, 0, 0.06, 'sine', 0.025),
 }
+
+let ruido = null
+function cascabel(t0, vol = 0.12) {
+  const c = audio(); if (!c) return
+  if (!ruido) {
+    ruido = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate)
+    const d = ruido.getChannelData(0)
+    for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1
+  }
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain()
+  s.buffer = ruido; f.type = 'bandpass'; f.frequency.value = 6500 + Math.random() * 2500; f.Q.value = 6
+  g.gain.setValueAtTime(vol, c.currentTime + t0)
+  g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + t0 + 0.18)
+  s.connect(f).connect(g).connect(c.destination)
+  s.start(c.currentTime + t0); s.stop(c.currentTime + t0 + 0.25)
+  tono(2637 + Math.random() * 400, t0, 0.15, 'sine', vol * 0.25)
+}
+export const cascabeles = (n = 8, ritmo = 0.07) => { for (let k = 0; k < n; k++) cascabel(k * ritmo + Math.random() * 0.02, 0.1) }
+
+// Jingle Bells (dominio público), primera frase
+const E = 659, G = 784, C = 523, D = 587
+const FRASE = [[E, 0.22], [E, 0.22], [E, 0.44], [E, 0.22], [E, 0.22], [E, 0.44], [E, 0.22], [G, 0.22], [C, 0.33], [D, 0.11], [E, 0.8]]
+export function jingle() {
+  let t = 0
+  for (const [f, d] of FRASE) {
+    tono(f, t, d + 0.25, 'triangle', 0.13)
+    tono(f * 2, t, d * 0.6, 'sine', 0.03)
+    t += d
+  }
+  for (let k = 0; k < 12; k++) cascabel(k * 0.22, 0.07)
+}

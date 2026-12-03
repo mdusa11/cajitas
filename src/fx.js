@@ -53,3 +53,19 @@ function cuadro() {
   if (piezas.length) requestAnimationFrame(cuadro)
   else { corriendo = false; cx.clearRect(0, 0, innerWidth, innerHeight) }
 }
+
+const COLORES_FUEGO = ['#FF4D4D', '#F3D27A', '#4ADE80', '#F4EDE2', '#60A5FA', '#FF8FB1']
+export function fuegos(cuantos = 7, cada = 380) {
+  if (!cx || reduce()) return
+  for (let k = 0; k < cuantos; k++) {
+    setTimeout(() => {
+      const x = innerWidth * (0.15 + Math.random() * 0.7), y = innerHeight * (0.15 + Math.random() * 0.3)
+      const c = COLORES_FUEGO[k % COLORES_FUEGO.length], c2 = COLORES_FUEGO[(k + 2) % COLORES_FUEGO.length]
+      for (let j = 0; j < 70; j++) {
+        const a = (j / 70) * Math.PI * 2, v = 3 + Math.random() * 3.5
+        piezas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 0.06, r: 0, vr: 0, w: 3.5, h: 3.5, c: j % 3 ? c : c2, f: 'c', t: 0, vida: 70 + Math.random() * 30 })
+      }
+      arrancar()
+    }, k * cada)
+  }
+}

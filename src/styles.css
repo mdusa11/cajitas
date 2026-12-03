@@ -1,193 +1,285 @@
-/* Mosaico de regalos envueltos sobre terciopelo vino; puerta verde de entrada. Una sola apariencia oscura a propósito. */
+/* Navidad nocturna: puertas sobre nieve; cada calendario con su terciopelo (vino o pino), luces de colores y regalos variados. Apariencia oscura única a propósito. */
 :root {
-  --vino: #2A0A10; --vino-2: #3D1018; --vino-3: #5A1722;
   --rojo: #E2463A; --rojo-osc: #B92F26;
+  --verde: #2E9658; --verde-osc: #1F7A45;
   --crema: #F4EDE2; --crema-osc: #E3D7C5;
   --oro: #D9A93E; --oro-cl: #F3D27A; --oro-osc: #9E7420;
-  --pino: #123B2A;
-  --tinta: #FBF6EE; --tinta-2: #D8C3B4;
+  --nieve: #F7FBFF;
+  --tinta: #FBF6EE; --tinta-2: #E2CFC2;
+  --fondo: #0C1B2B; --fondo-2: #13283D; --fondo-3: #1D3A55; --halo: #24496B;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --texto: "DM Sans", system-ui, -apple-system, sans-serif;
   --firma: "Instrument Serif", Georgia, serif;
-  --gap: 12px; --cols: 6;
+  --gap: 12px;
   color-scheme: dark;
 }
+body[data-tema="rojo"] { --fondo: #2A0A10; --fondo-2: #3D1018; --fondo-3: #5A1722; --halo: #6E1A28; --tinta-2: #E2CFC2 }
+body[data-tema="verde"] { --fondo: #0A2418; --fondo-2: #103522; --fondo-3: #1A4A31; --halo: #1F5C3C; --tinta-2: #CFE3D5 }
 * { box-sizing: border-box }
 html, body { margin: 0; min-height: 100%; overflow-x: clip }
 body {
-  background-color: var(--vino);
-  background-image: radial-gradient(rgba(243, 210, 122, .12) 1px, transparent 1.6px), radial-gradient(ellipse at 50% 0%, #4A1420 0%, transparent 60%);
+  background-color: var(--fondo);
+  background-image: radial-gradient(rgba(243, 210, 122, .13) 1px, transparent 1.6px), radial-gradient(ellipse at 50% -10%, var(--halo) 0%, transparent 62%);
   background-size: 22px 22px, 100% 100%;
   color: var(--tinta); font-family: var(--texto); font-size: 15px;
-  -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .8s ease;
 }
 button { font: inherit; color: inherit }
-.nieve, .confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
-.nieve { z-index: 0 }
-.confeti { z-index: 45 }
+.nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60 }
+.confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 65 }
 .estrellas { position: fixed; inset: 0; pointer-events: none; z-index: 0 }
-.estrellas span { position: absolute; background: var(--oro-cl); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%) }
+.estrellas span, .chispa { position: absolute; background: var(--c, var(--oro-cl)); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%) }
 .eyebrow { font: 700 11px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--oro-cl) }
 
-/* ---------- Puerta ---------- */
+/* ---------- Luces ---------- */
+.luces { position: relative; width: 100%; pointer-events: none }
+.luces svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.luces path { fill: none; stroke: #0E3A22; stroke-width: 2.2; vector-effect: non-scaling-stroke }
+.foco {
+  position: absolute; width: 11px; height: 16px; margin-left: -5.5px; margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c);
+  box-shadow: 0 0 12px 4px color-mix(in srgb, var(--c) 70%, transparent), inset -2px -3px 0 rgba(0, 0, 0, .18);
+  animation: foco 1.3s ease-in-out infinite alternate;
+}
+.foco::before { content: ""; position: absolute; left: 2px; right: 2px; top: -4px; height: 5px; border-radius: 2px; background: #2C4A3A }
+.foco::after { content: ""; position: absolute; left: 2px; top: 3px; width: 3px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, .7) }
+@keyframes foco { from { opacity: .35; box-shadow: 0 0 2px 0 transparent, inset -2px -3px 0 rgba(0, 0, 0, .18) } to { opacity: 1 } }
+
+/* ---------- Escena de puertas ---------- */
 .intro {
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
-  background-color: var(--pino);
-  background-image: radial-gradient(rgba(243, 210, 122, .16) 1px, transparent 1.6px), radial-gradient(ellipse at 50% 60%, #1D5A3F 0%, transparent 65%);
-  background-size: 22px 22px, 100% 100%;
-  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(#071321 0%, #0E2238 45%, #163452 100%);
+  padding: max(56px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(70px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
-.intro-in { display: grid; justify-items: center; gap: 18px; text-align: center }
-.intro h2 { margin: 0; font: 800 clamp(28px, 7vw, 46px)/1.02 var(--display); color: #CFE7D6; text-wrap: balance; max-width: 12ch }
+.intro::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .5) 1px, transparent 1.5px), radial-gradient(rgba(243, 210, 122, .35) 1px, transparent 1.5px); background-size: 90px 70px, 130px 110px; background-position: 0 0, 40px 30px; opacity: .7 }
+.luces-intro { position: absolute; top: env(safe-area-inset-top); left: 0; right: 0 }
+.luna { position: absolute; top: 9%; right: 9%; width: 70px; height: 70px; border-radius: 50%; background: #FFF4CF; box-shadow: 0 0 40px 10px rgba(255, 240, 190, .35), inset -12px -8px 0 #F1DFA4 }
+.intro-in { position: relative; display: grid; justify-items: center; gap: 14px; text-align: center; width: 100%; max-width: 760px }
+.intro h2 { margin: 0; font: 800 clamp(32px, 8vw, 58px)/1 var(--display); color: var(--nieve); text-wrap: balance; text-shadow: 0 4px 0 var(--rojo-osc), 0 10px 30px rgba(0, 0, 0, .4) }
+.intro-sub { margin: 0; color: #B8CCE0; max-width: 34ch; line-height: 1.5 }
+.fachada { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 5vw, 44px); margin-top: 30px; width: 100% }
+.lado { display: grid; justify-items: center; gap: 22px }
+.lado.centro { align-self: flex-end; margin-bottom: 30px }
+.placa { font: 500 13px/1.2 var(--texto); color: #B8CCE0; background: rgba(0, 0, 0, .25); padding: 7px 12px; border-radius: 99px; white-space: nowrap }
+.placa b { color: var(--nieve); font-weight: 700 }
 .puerta {
-  position: relative; width: min(230px, 60vw); aspect-ratio: 3/4.1; cursor: pointer; border: 0; padding: 0; background: none;
-  margin-top: 8px; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45));
+  --hoja: var(--rojo); --hoja2: var(--rojo-osc);
+  position: relative; width: min(190px, 29vw); aspect-ratio: 3/4.2; cursor: pointer; border: 0; padding: 0; background: none;
+  filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .5));
 }
-.puerta:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 18px; border-radius: 20px }
-.marco { position: absolute; inset: -12px; border-radius: 50% 50% 16px 16px / 36% 36% 16px 16px; background: var(--crema); box-shadow: inset 0 -6px 0 var(--crema-osc) }
-.hueco { position: absolute; inset: 0; border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px; overflow: hidden; background: var(--oro-osc) }
-.luz { position: absolute; inset: -30%; background: radial-gradient(circle at 50% 50%, #FFF8E0 0%, var(--oro-cl) 25%, var(--oro) 50%, transparent 75%) }
-.luz::after { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(rgba(255, 255, 255, .4) 0 6deg, transparent 6deg 18deg); animation: girar 14s linear infinite; mix-blend-mode: screen }
-.hoja { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--rojo); box-shadow: inset 0 0 0 6px var(--rojo-osc); backface-visibility: hidden }
+.puerta.verde { --hoja: #1F7A45; --hoja2: #145C33 }
+.puerta:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 20px; border-radius: 20px }
+.marco { position: absolute; inset: -10px; border-radius: 50% 50% 14px 14px / 36% 36% 14px 14px; background: var(--crema); box-shadow: inset 0 -6px 0 var(--crema-osc), 0 0 0 4px #8B5A3C }
+.nevada { position: absolute; left: -16px; right: -16px; top: -18px; width: calc(100% + 32px); height: 30%; pointer-events: none; z-index: 4; overflow: visible; filter: drop-shadow(0 3px 0 #C8D8E6) }
+.foco-arco { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--c) 70%, transparent); animation: foco 1s ease-in-out infinite alternate; z-index: 3 }
+.hueco { position: absolute; inset: 0; border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px; overflow: hidden; background: #6E4A12 }
+.luz { position: absolute; inset: -30%; background: radial-gradient(circle at 50% 50%, #FFFAE6 0%, var(--oro-cl) 24%, var(--oro) 48%, transparent 75%) }
+.luz::after { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(rgba(255, 255, 255, .45) 0 6deg, transparent 6deg 18deg); animation: girar 12s linear infinite; mix-blend-mode: screen }
+.hoja { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--hoja); box-shadow: inset 0 0 0 6px var(--hoja2); backface-visibility: hidden }
 .hoja.izq { left: 0; transform-origin: left center; border-radius: 999px 0 0 0 / 60% 0 0 0 }
 .hoja.der { right: 0; transform-origin: right center; border-radius: 0 999px 0 0 / 0 60% 0 0 }
-.tabla { position: absolute; left: 16%; right: 16%; top: 44%; bottom: 9%; border: 3px solid var(--rojo-osc); border-radius: 6px }
+.tabla { position: absolute; left: 16%; right: 16%; top: 46%; bottom: 9%; border: 3px solid var(--hoja2); border-radius: 6px }
 .perilla { position: absolute; top: 62%; width: 10px; height: 10px; border-radius: 50%; background: var(--oro-cl); box-shadow: 0 1px 0 var(--oro-osc) }
 .izq .perilla { right: 9px } .der .perilla { left: 9px }
-.corona { position: absolute; left: 27%; top: 18%; width: 46% }
+.corona { position: absolute; left: 25%; top: 15%; width: 50%; z-index: 2 }
 .letrero {
-  position: absolute; left: 50%; top: 47%; translate: -50% 0; background: var(--crema); color: var(--vino);
-  font: italic 400 clamp(17px, 4.6vw, 22px)/1 var(--firma); padding: 7px 14px 8px; border-radius: 4px;
-  box-shadow: 0 2px 0 var(--crema-osc); white-space: nowrap; max-width: 88%; overflow: hidden; text-overflow: ellipsis
+  position: absolute; left: 50%; top: 52%; translate: -50% 0; background: var(--crema); color: #2A0A10; z-index: 2;
+  font: italic 400 clamp(16px, 4.4vw, 22px)/1 var(--firma); padding: 6px 12px 7px; border-radius: 4px;
+  box-shadow: 0 2px 0 var(--crema-osc); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis
 }
-.pista { font: 500 13px/1.3 var(--texto); color: #A9CDB6; display: flex; gap: 8px; align-items: center }
+.arbol { position: relative; width: min(120px, 17vw); aspect-ratio: 3/4.4 }
+.pino { position: absolute; left: 50%; translate: -50% 0; background: #1F7A45; clip-path: polygon(50% 0, 100% 100%, 0 100%) }
+.pino::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 10px, rgba(0, 0, 0, .12) 10px 14px) }
+.pino.p1 { top: 8%; width: 56%; height: 34% }
+.pino.p2 { top: 26%; width: 78%; height: 38%; background: #1A6B3C }
+.pino.p3 { top: 46%; width: 100%; height: 42%; background: #145C33 }
+.tronco { position: absolute; left: 50%; bottom: 0; width: 16%; height: 13%; translate: -50% 0; background: #6B4226; border-radius: 2px }
+.estrella-arbol { position: absolute; left: 50%; top: -6%; width: 30%; margin-left: -15%; z-index: 2; filter: drop-shadow(0 0 8px rgba(243, 210, 122, .9)) }
+.bolita { position: absolute; width: 9%; aspect-ratio: 1; margin: -4.5%; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 60%, transparent); z-index: 1; animation: foco 1.2s ease-in-out infinite alternate }
+.regalito { position: absolute; bottom: 0; border-radius: 2px; z-index: 2 }
+.regalito.r1 { left: -4%; width: 30%; height: 14%; background: linear-gradient(90deg, transparent 42%, var(--oro-cl) 42% 58%, transparent 58%), var(--rojo) }
+.regalito.r2 { right: -2%; width: 26%; height: 18%; background: linear-gradient(90deg, transparent 40%, var(--rojo) 40% 60%, transparent 60%), var(--crema) }
+.pista { font: 500 13px/1.3 var(--texto); color: #B8CCE0; display: flex; gap: 8px; align-items: center; margin-top: 6px }
 .pista i { width: 8px; height: 8px; border-radius: 50%; background: var(--oro-cl); animation: latido 1.4s ease-in-out infinite }
+.suelo { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(70px, 12vh) }
 @keyframes latido { 0%, 100% { transform: scale(1); opacity: .6 } 50% { transform: scale(1.6); opacity: 1 } }
 @keyframes girar { to { transform: rotate(1turn) } }
 
-/* ---------- Página ---------- */
+/* ---------- Calendario ---------- */
 .pagina {
-  position: relative; z-index: 1; max-width: 1060px; margin: 0 auto;
-  padding-block: max(40px, calc(env(safe-area-inset-top) + 28px)) 32px;
+  position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
+  padding-block: env(safe-area-inset-top) 0;
   padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
 }
-.cabeza { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: clamp(30px, 5vw, 48px) }
-.nombre { margin: 0; font: 800 clamp(58px, 15vw, 136px)/.92 var(--display); letter-spacing: -.035em; color: var(--tinta); text-wrap: balance; cursor: default }
+.luces-top { margin-bottom: 18px }
+.cabeza { display: grid; justify-items: center; text-align: center; gap: 12px; margin: 12px 0 clamp(34px, 5vw, 52px) }
+.nombre-fila { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 2vw, 18px); max-width: 100% }
+.acebo-nombre { width: clamp(40px, 9vw, 80px); flex: none }
+.nombre {
+  margin: 0; font: 800 clamp(54px, 14vw, 132px)/.95 var(--display); letter-spacing: -.035em; color: var(--nieve); cursor: default; min-width: 0;
+  text-shadow: 0 4px 0 var(--rojo-osc), 0 8px 0 var(--verde-osc), 0 14px 30px rgba(0, 0, 0, .45);
+}
+body[data-tema="verde"] .nombre { text-shadow: 0 4px 0 var(--verde-osc), 0 8px 0 var(--rojo-osc), 0 14px 30px rgba(0, 0, 0, .45) }
 .nombre span { display: inline-block }
 .carta { margin: 4px 0 0; max-width: 46ch; color: var(--tinta-2); line-height: 1.55; text-wrap: pretty }
-.firma { font: italic 400 24px/1.1 var(--firma); color: var(--oro-cl) }
+.firma { font: italic 400 26px/1.1 var(--firma); color: var(--oro-cl) }
 .estado { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; font: 500 13px/1.2 var(--texto); color: var(--tinta-2) }
 .progreso { display: flex; align-items: center; gap: 10px }
-.barra { width: 150px; height: 9px; border-radius: 99px; background: var(--vino-3); overflow: hidden }
-.barra b { display: block; height: 100%; width: 0; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--rojo) 0 6px, var(--crema) 6px 12px); background-size: 34px 100%; animation: avanza 1s linear infinite }
-@keyframes avanza { to { background-position: 34px 0 } }
-.cuenta { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 700 }
-.chip { padding: 8px 13px; border-radius: 99px; background: var(--vino-2); border: 1px solid var(--vino-3); font-variant-numeric: tabular-nums }
-.chip.listo { background: var(--oro); color: var(--vino); border-color: var(--oro-cl); font-weight: 700; box-shadow: 0 0 0 0 rgba(243, 210, 122, .6); animation: pulso 2s infinite }
-@keyframes pulso { 70% { box-shadow: 0 0 0 12px rgba(243, 210, 122, 0) } 100% { box-shadow: 0 0 0 0 rgba(243, 210, 122, 0) } }
+.barra { width: 160px; height: 12px; border-radius: 99px; background: var(--fondo-3); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .4) }
+.barra b { display: block; height: 100%; width: 0; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--rojo) 0 7px, var(--nieve) 7px 14px); background-size: 40px 100%; animation: avanza 1s linear infinite }
+@keyframes avanza { to { background-position: 40px 0 } }
+.cuenta { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--nieve) }
+.chip { padding: 8px 14px; border-radius: 99px; background: var(--fondo-2); border: 1px solid var(--fondo-3); font-variant-numeric: tabular-nums }
+.chip.listo { background: var(--oro); color: #2A0A10; border-color: var(--oro-cl); font-weight: 700; animation: pulso 2s infinite }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(243, 210, 122, .6) } 70% { box-shadow: 0 0 0 14px rgba(243, 210, 122, 0) } 100% { box-shadow: 0 0 0 0 rgba(243, 210, 122, 0) } }
 
-.mosaico-wrap { container-type: inline-size }
-.mosaico {
-  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap); grid-auto-flow: dense;
-  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+.mosaico-wrap { container-type: inline-size; max-width: 640px; margin: 0 auto }
+.mosaico { --cols: 4; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap); grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)) }
+.regalo { grid-area: var(--a) }
+@media (min-width: 900px) {
+  .mosaico-wrap { max-width: 1060px }
+  .mosaico { --cols: 7; --gap: 16px }
+  .regalo { grid-area: var(--ad) }
 }
-@media (max-width: 640px) { :root { --cols: 4; --gap: 9px } }
 
-/* ---------- Regalo ---------- */
+/* ---------- Regalos ---------- */
 .regalo {
   --wrap: var(--rojo); --wrap2: var(--rojo-osc); --rib: var(--crema); --rib2: var(--crema-osc);
   --room: 15cqmin; --lid: 21cqmin;
   position: relative; container-type: size; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; min-width: 0;
 }
 .regalo:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 4px; border-radius: 10px }
-.regalo.w2 { grid-column: span 2 } .regalo.h2 { grid-row: span 2 }
+.c-verde { --wrap: #238A4F; --wrap2: #17643A; --rib: var(--oro-cl); --rib2: var(--oro) }
 .c-crema { --wrap: var(--crema); --wrap2: var(--crema-osc); --rib: var(--rojo); --rib2: var(--rojo-osc) }
-.c-vino { --wrap: #6A1B28; --wrap2: #4A111B; --rib: var(--oro); --rib2: var(--oro-osc) }
-.c-pino { --wrap: #1C5A3E; --wrap2: #123B2A; --rib: var(--crema); --rib2: var(--crema-osc) }
-.c-oro { --wrap: var(--oro); --wrap2: var(--oro-osc); --rib: var(--crema); --rib2: var(--crema-osc) }
+.c-oro { --wrap: var(--oro); --wrap2: var(--oro-osc); --rib: var(--rojo); --rib2: var(--rojo-osc) }
+.c-plata { --wrap: #C9D6E2; --wrap2: #94A8BB; --rib: #3B6E9E; --rib2: #2A5279 }
 
-.sombra { position: absolute; left: 8%; right: 8%; bottom: -5px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(6px) }
-.cuerpo {
-  position: absolute; top: calc(var(--room) + var(--lid) - 3px); bottom: 0; left: 5%; right: 5%;
-  border-radius: 2px 2px 9px 9px; background-color: var(--wrap); overflow: hidden;
-  box-shadow: inset 0 -6px 0 var(--wrap2), inset 0 10px 10px -6px rgba(0, 0, 0, .3);
-}
-.tapa {
-  position: absolute; top: var(--room); height: var(--lid); left: 0; right: 0; border-radius: 7px;
-  background-color: var(--wrap); box-shadow: inset 0 -5px 0 var(--wrap2), 0 5px 8px -3px rgba(0, 0, 0, .35); z-index: 2;
-}
-.tapa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .06) }
-.cinta { position: absolute; top: 0; bottom: 0; left: 50%; width: 15cqmin; translate: -50% 0; background: var(--rib); box-shadow: inset -3px 0 0 var(--rib2) }
-.mono { position: absolute; left: 50%; top: calc(var(--room) - 8cqmin); width: 52cqmin; margin-left: -26cqmin; z-index: 3; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .3)) }
-.mono svg { display: block; width: 100%; overflow: visible }
-.tag { position: absolute; left: 8cqmin; top: calc(var(--room) + var(--lid) + 7cqmin); z-index: 2; font: 700 9px/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; color: var(--vino); background: var(--crema); padding: 4px 6px; border-radius: 3px; rotate: -4deg }
-
-.p-puntos .cuerpo, .p-puntos .tapa { background-image: radial-gradient(color-mix(in srgb, var(--rib) 55%, transparent) 2px, transparent 2.6px); background-size: 16px 16px }
-.p-rayas .cuerpo, .p-rayas .tapa { background-image: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--wrap2) 75%, transparent) 9px 15px) }
-.p-estrellas .cuerpo, .p-estrellas .tapa { background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--rib) 50%, transparent) 0 1.6px, transparent 2px), radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--rib) 40%, transparent) 0 1.2px, transparent 1.6px); background-size: 22px 22px }
-.c-oro .cuerpo, .c-oro .tapa { background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .5) 45%, transparent 60%), radial-gradient(color-mix(in srgb, var(--oro-cl) 85%, transparent) 2px, transparent 2.6px); background-size: 260% 100%, 16px 16px; animation: brillo 4.5s ease-in-out infinite }
+.sombra { position: absolute; left: 10%; right: 10%; bottom: -5px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .5); filter: blur(6px) }
+.cuerpo, .tapa, .media { background-color: var(--wrap) }
+.p-puntos :is(.cuerpo, .tapa, .media) { background-image: radial-gradient(color-mix(in srgb, var(--rib) 60%, transparent) 2.2px, transparent 2.8px); background-size: 16px 16px }
+.p-rayas :is(.cuerpo, .tapa, .media) { background-image: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--wrap2) 80%, transparent) 9px 15px) }
+.p-baston :is(.cuerpo, .tapa, .media) { background-image: repeating-linear-gradient(-45deg, transparent 0 10px, var(--nieve) 10px 20px) }
+.p-cuadros :is(.cuerpo, .tapa, .media) { background-image: repeating-linear-gradient(0deg, transparent 0 12px, color-mix(in srgb, var(--wrap2) 70%, transparent) 12px 18px), repeating-linear-gradient(90deg, transparent 0 12px, color-mix(in srgb, var(--wrap2) 70%, transparent) 12px 18px), repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--rib) 40%, transparent) 14px 15px) }
+.p-estrellas :is(.cuerpo, .tapa, .media) { background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--rib) 70%, transparent) 0 1.8px, transparent 2.3px), radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--nieve) 55%, transparent) 0 1.3px, transparent 1.8px); background-size: 22px 22px }
+.p-copos :is(.cuerpo, .tapa, .media) { background-image: radial-gradient(circle, color-mix(in srgb, var(--nieve) 85%, transparent) 0 2.4px, transparent 3px), radial-gradient(circle, color-mix(in srgb, var(--nieve) 50%, transparent) 0 1.4px, transparent 2px); background-size: 26px 26px, 18px 18px; background-position: 0 0, 9px 11px }
+.c-oro :is(.cuerpo, .tapa) { background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 45%, transparent 60%), radial-gradient(color-mix(in srgb, var(--oro-cl) 90%, transparent) 2.2px, transparent 2.8px) !important; background-size: 260% 100%, 16px 16px !important; animation: brillo 4s ease-in-out infinite }
 @keyframes brillo { 0%, 55% { background-position: 120% 0, 0 0 } 100% { background-position: -40% 0, 0 0 } }
+.cinta { position: absolute; top: 0; bottom: 0; left: 50%; width: 15cqmin; translate: -50% 0; background: var(--rib); box-shadow: inset -3px 0 0 var(--rib2) }
+.mono { position: absolute; left: 50%; top: calc(var(--room) - 8cqmin); width: 54cqmin; margin-left: -27cqmin; z-index: 3; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .3)) }
+.mono svg { display: block; width: 100%; overflow: visible }
+.tag { position: absolute; left: 7cqmin; bottom: 10cqmin; z-index: 4; font: 700 9px/1 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: #2A0A10; background: var(--nieve); padding: 4px 6px; border-radius: 3px; rotate: -5deg; box-shadow: 0 2px 0 rgba(0, 0, 0, .2) }
 
-.destello, .rayitos { position: absolute; left: 50%; top: 40%; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; z-index: 4 }
-.destello { background: radial-gradient(circle, rgba(255, 246, 214, .95), rgba(243, 210, 122, .6) 30%, transparent 62%) }
-.rayitos { background: repeating-conic-gradient(rgba(243, 210, 122, .85) 0 5deg, transparent 5deg 20deg); mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%) }
+/* caja */
+.t-caja .cuerpo { position: absolute; top: calc(var(--room) + var(--lid) - 3px); bottom: 0; left: 5%; right: 5%; border-radius: 2px 2px 9px 9px; overflow: hidden; box-shadow: inset 0 -6px 0 var(--wrap2), inset 0 10px 10px -6px rgba(0, 0, 0, .3) }
+.t-caja .tapa { position: absolute; top: var(--room); height: var(--lid); left: 0; right: 0; border-radius: 7px; overflow: hidden; box-shadow: inset 0 -5px 0 var(--wrap2), 0 5px 8px -3px rgba(0, 0, 0, .35); z-index: 2 }
+/* redonda */
+.t-redonda .cuerpo { position: absolute; top: calc(var(--room) + var(--lid) * .5); bottom: 0; left: 7%; right: 7%; border-radius: 0 0 50% 50% / 0 0 18cqmin 18cqmin; overflow: hidden; box-shadow: inset 0 -8px 0 var(--wrap2), inset 10cqmin 0 14cqmin -8cqmin rgba(255, 255, 255, .15), inset -10cqmin 0 14cqmin -8cqmin rgba(0, 0, 0, .25) }
+.t-redonda .tapa { position: absolute; top: var(--room); height: var(--lid); left: 1%; right: 1%; border-radius: 50%; overflow: hidden; z-index: 2; box-shadow: inset 0 -5px 0 var(--wrap2), 0 6px 8px -3px rgba(0, 0, 0, .4) }
+.t-redonda .tapa::after { content: ""; position: absolute; inset: 14% 8% 30%; border-radius: 50%; background: rgba(255, 255, 255, .16) }
+/* bolsa */
+.t-bolsa .cuerpo { position: absolute; top: calc(var(--room) + var(--lid) * .7); bottom: 0; left: 8%; right: 8%; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); border-radius: 0 0 8px 8px; overflow: hidden; z-index: 2; box-shadow: inset 0 -6px 0 var(--wrap2) }
+.doblez { position: absolute; left: 0; right: 0; top: 0; height: 11cqmin; background: rgba(0, 0, 0, .16); border-bottom: 2px solid rgba(255, 255, 255, .18) }
+.doblez::before, .doblez::after { content: ""; position: absolute; top: 4cqmin; width: 4cqmin; height: 4cqmin; border-radius: 50%; background: #2A0A10; opacity: .5 }
+.doblez::before { left: 30% } .doblez::after { right: 30% }
+.asas { position: absolute; left: 8%; right: 8%; top: calc(var(--room) - 6cqmin); height: calc(var(--lid) * .7 + 10cqmin); width: 84%; z-index: 3; overflow: visible }
+.asas path { fill: none; stroke: var(--rib); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke }
+.papelito { position: absolute; top: calc(var(--room) - 2cqmin); width: 34cqmin; height: 34cqmin; z-index: 1; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 0 1px rgba(0, 0, 0, .3)) }
+.papelito.a { left: 12%; background: var(--nieve); rotate: -16deg }
+.papelito.b { left: 50%; margin-left: -17cqmin; background: #D8F0DF; top: calc(var(--room) - 8cqmin) }
+.papelito.c { right: 12%; background: #FFE3E0; rotate: 16deg }
+.etiqueta { position: absolute; right: 12%; top: calc(var(--room) + var(--lid) * .7 + 9cqmin); width: 16cqmin; height: 20cqmin; z-index: 4; transform-origin: 50% -30%; background: var(--nieve); border-radius: 3px 3px 5px 5px; clip-path: polygon(25% 0, 75% 0, 100% 22%, 100% 100%, 0 100%, 0 22%); display: grid; place-items: center }
+.etiqueta svg { width: 70%; margin-top: 18% }
+/* esfera */
+.colgante { position: absolute; inset: 0; transform-origin: 50% 0 }
+.hilo { position: absolute; left: 50%; top: -6px; width: 2px; margin-left: -1px; height: calc(var(--room) + 8px); background: var(--oro-cl) }
+.casco { position: absolute; left: 50%; top: var(--room); width: 22cqmin; height: 11cqmin; margin-left: -11cqmin; z-index: 3; border-radius: 3px 3px 2px 2px; background: repeating-linear-gradient(90deg, var(--oro) 0 3px, var(--oro-osc) 3px 5px); box-shadow: 0 2px 0 var(--oro-osc) }
+.casco::before { content: ""; position: absolute; left: 50%; top: -7cqmin; width: 8cqmin; height: 8cqmin; margin-left: -4cqmin; border: 2px solid var(--oro-cl); border-radius: 50% }
+.bola { position: absolute; left: 50%; top: calc(var(--room) + 9cqmin); width: min(76cqmin, calc(100cqh - var(--room) - 11cqmin)); aspect-ratio: 1; translate: -50% 0; border-radius: 50% }
+.media { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset -8cqmin -8cqmin 14cqmin rgba(0, 0, 0, .3) }
+.media.a { clip-path: polygon(0 0, 50% 0, 44% 15%, 56% 30%, 44% 45%, 56% 60%, 44% 75%, 56% 90%, 50% 100%, 0 100%) }
+.media.b { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 56% 90%, 44% 75%, 56% 60%, 44% 45%, 56% 30%, 44% 15%) }
+.faja { position: absolute; left: 0; right: 0; top: 44%; height: 12%; background: var(--rib); box-shadow: inset 0 -2px 0 var(--rib2) }
+.faja::after { content: ""; position: absolute; inset: 35% 0; background: repeating-linear-gradient(90deg, var(--nieve) 0 3px, transparent 3px 9px); opacity: .6 }
+.reflejo { position: absolute; left: 18%; top: 14%; width: 26%; height: 18%; border-radius: 50%; background: rgba(255, 255, 255, .55); rotate: -30deg; filter: blur(1px); pointer-events: none }
+.bola.abierta { background: radial-gradient(circle at 50% 40%, #FFF6D6 0%, var(--oro-cl) 30%, var(--oro) 65%, var(--oro-osc) 100%); box-shadow: 0 0 30px 6px rgba(243, 210, 122, .45); overflow: hidden }
+.bola.abierta .interior { background: none }
+.bola.abierta .num { color: #5A1722; text-shadow: 0 3px 0 rgba(255, 255, 255, .5) }
+.bola.abierta .cuando { color: #5A1722 }
 
-/* Abierta */
+.destello, .rayitos { position: absolute; left: 50%; top: 42%; width: 130%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; z-index: 5 }
+.destello { background: radial-gradient(circle, rgba(255, 250, 230, .95), rgba(243, 210, 122, .6) 30%, transparent 62%) }
+.rayitos { background: repeating-conic-gradient(rgba(243, 210, 122, .9) 0 5deg, transparent 5deg 18deg); mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, transparent 18%, #000 30%, transparent 70%) }
+
 .regalo.abierta .cuerpo { box-shadow: inset 0 -6px 0 var(--wrap2), inset 0 18px 16px -8px rgba(0, 0, 0, .55) }
-.regalo.abierta .cinta { opacity: .5 }
-.interior { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2cqmin; background: rgba(42, 10, 16, .58) }
-.num { display: block; font: 800 36cqmin/.9 var(--display); letter-spacing: -.04em; color: var(--oro-cl); font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 var(--oro-osc), 0 0 24px rgba(243, 210, 122, .5) }
+.regalo.abierta .cinta { opacity: .45 }
+.interior { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2cqmin; background: rgba(20, 6, 10, .6) }
+.num { display: block; font: 800 34cqmin/.9 var(--display); letter-spacing: -.04em; color: var(--oro-cl); font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 var(--oro-osc), 0 0 24px rgba(243, 210, 122, .55) }
 .cuando { font: 700 max(9px, 6cqmin)/1 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: var(--crema) }
-.brillo { position: absolute; left: 10%; right: 10%; top: 0; height: calc(var(--room) + var(--lid) + 6px); background: radial-gradient(ellipse at 50% 100%, rgba(243, 210, 122, .7), transparent 70%); pointer-events: none; z-index: 1 }
+.brillo { position: absolute; left: 8%; right: 8%; top: 0; height: calc(var(--room) + var(--lid) + 8px); background: radial-gradient(ellipse at 50% 100%, rgba(243, 210, 122, .75), transparent 70%); pointer-events: none; z-index: 1 }
 
-/* ---------- Tarjeta de sorpresa ---------- */
+/* ---------- Tarjetas ---------- */
 .revela {
   position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
-  background: rgba(20, 4, 8, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 4, 8, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 .tarjeta {
-  position: relative; width: min(390px, 100%); text-align: center; padding: 34px 26px 26px; border-radius: 24px;
-  background: var(--crema); color: var(--vino); overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 -6px 0 var(--crema-osc);
+  position: relative; width: min(390px, 100%); text-align: center; padding: 38px 28px 28px; border-radius: 24px;
+  background: var(--crema); color: #2A0A10; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 -6px 0 var(--crema-osc), 0 0 0 6px var(--rojo), 0 0 0 10px var(--verde-osc);
 }
-.tarjeta > :not(.rayos) { position: relative }
-.rayos { position: absolute; left: 50%; top: 40%; width: 680px; height: 680px; margin: -340px 0 0 -340px; background: repeating-conic-gradient(rgba(217, 169, 62, .22) 0 9deg, transparent 9deg 22deg); border-radius: 50%; pointer-events: none }
+.tarjeta > :not(.rayos, .costura, .acebo) { position: relative }
+.costura { position: absolute; inset: 10px; border: 2px dashed color-mix(in srgb, var(--rojo) 55%, transparent); border-radius: 16px; pointer-events: none }
+.acebo { display: block }
+.acebo-tl { position: absolute; left: -6px; top: -4px; width: 78px; rotate: -20deg }
+.acebo-br { position: absolute; right: -6px; bottom: -4px; width: 78px; rotate: 160deg }
+.rayos { position: absolute; left: 50%; top: 40%; width: 700px; height: 700px; margin: -350px 0 0 -350px; background: repeating-conic-gradient(rgba(217, 169, 62, .22) 0 9deg, transparent 9deg 22deg); border-radius: 50%; pointer-events: none }
 .tarjeta .eyebrow { color: var(--rojo-osc) }
 .tarjeta h3 { margin: 6px 0 0; font: 700 22px/1.15 var(--display); text-wrap: balance }
 .tarjeta p { margin: 10px auto 0; max-width: 30ch; line-height: 1.5; color: #6B3A40 }
+.final-t { font-size: 30px !important; color: var(--rojo-osc) }
 .gran-wrap { position: relative; display: grid; place-items: center; margin: 10px 0 6px }
-.gran { font: 800 clamp(110px, 34vw, 170px)/1 var(--display); letter-spacing: -.05em; color: var(--rojo); font-variant-numeric: tabular-nums; text-shadow: 0 6px 0 var(--rojo-osc); height: 1em; display: grid; place-items: center }
-.gran.rueda { color: var(--vino-3); text-shadow: none }
+.gran { font: 800 clamp(110px, 34vw, 170px)/1 var(--display); letter-spacing: -.05em; color: var(--rojo); font-variant-numeric: tabular-nums; text-shadow: 0 5px 0 var(--rojo-osc), 0 10px 0 var(--verde-osc); height: 1em; display: grid; place-items: center }
+.gran.rueda { color: #7A2633; text-shadow: none }
 .carrete { display: block; height: 1em; overflow: hidden; mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) }
 .tira { display: flex; flex-direction: column }
 .tira span { height: 1em; line-height: 1em; display: block }
-.chispa { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; background: var(--oro); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%) }
-.nota { margin-top: 14px; padding: 12px 14px; background: #fff; border-radius: 12px; font: italic 400 21px/1.25 var(--firma); color: var(--vino); box-shadow: 0 2px 0 var(--crema-osc) }
+.chispa { left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px }
+.nota { margin-top: 14px; padding: 12px 14px; background: #fff; border-radius: 12px; font: italic 400 21px/1.25 var(--firma); color: #2A0A10; box-shadow: 0 2px 0 var(--crema-osc) }
 .btn { margin-top: 20px; border: 0; cursor: pointer; font: 700 15px/1 var(--texto); padding: 14px 24px; border-radius: 99px; background: var(--rojo); color: #fff; box-shadow: 0 4px 0 var(--rojo-osc) }
 .btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px }
-.btn.sec { background: var(--vino-3); box-shadow: 0 4px 0 var(--vino) }
+.btn.sec { background: #5A1722; box-shadow: 0 4px 0 #2A0A10 }
 .botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap }
 
-/* ---------- Avisos ---------- */
+/* ---------- Controles ---------- */
 .aviso {
   position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 46;
   width: min(420px, calc(100% - 32px)); padding: 14px 18px; border-radius: 16px;
-  background: var(--crema); color: var(--vino); box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  background: var(--crema); color: #2A0A10; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 3px var(--rojo);
   display: flex; gap: 12px; align-items: center;
 }
 .aviso .ico { flex: none; width: 38px; height: 38px }
 .aviso b { display: block; font: 700 15px/1.2 var(--display) }
 .aviso span { font-size: 13px; color: #6B3A40; font-variant-numeric: tabular-nums }
-.sonido {
-  position: fixed; z-index: 55; top: calc(12px + env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
-  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--vino-3); background: var(--vino-2); color: var(--crema);
-  display: grid; place-items: center; cursor: pointer
+.sonido, .volver {
+  position: fixed; z-index: 55; top: calc(52px + env(safe-area-inset-top)); height: 40px; border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, .15); background: rgba(0, 0, 0, .35); color: var(--crema);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer
 }
-.sonido svg { width: 20px; height: 20px }
-.sonido:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 2px }
-.pie { text-align: center; padding: 40px 0 8px; color: var(--tinta-2); font: italic 400 18px/1.3 var(--firma) }
+.sonido { right: max(12px, env(safe-area-inset-right)); width: 40px }
+.volver { left: max(12px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 4px; padding: 0 14px 0 8px; font: 700 13px/1 var(--texto) }
+.sonido svg, .volver svg { width: 20px; height: 20px }
+.sonido:focus-visible, .volver:focus-visible { outline: 3px solid var(--oro-cl); outline-offset: 2px }
+.pie { position: relative; margin: 56px calc(-1 * max(16px, env(safe-area-inset-left))) 0; padding: 70px 16px calc(22px + env(safe-area-inset-bottom)); text-align: center; color: #3B5068; font: italic 400 19px/1.3 var(--firma) }
+.pie span { position: relative }
+.montones { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100% }
 
+@media (max-width: 520px) {
+  .luna { width: 48px; height: 48px; top: 11% }
+  .lado.centro { margin-bottom: 40px }
+  .placa { font-size: 12px; padding: 6px 10px }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important }
 }
