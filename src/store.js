@@ -23,12 +23,21 @@ export function revolver() {
   }
   return a
 }
-export function cargar(id) {
+export function conPrevias(s, previas = {}) {
+  const abiertas = { ...s.abiertas }
+  for (const [n, fecha] of Object.entries(previas)) {
+    const i = s.orden.indexOf(Number(n))
+    if (i >= 0 && !abiertas[i]) abiertas[i] = fecha
+  }
+  return { ...s, abiertas }
+}
+export const nuevo = previas => conPrevias({ orden: revolver(), abiertas: {} }, previas)
+export function cargar(id, previas) {
   try {
     const s = JSON.parse(localStorage.getItem(KEY(id)))
-    if (s && Array.isArray(s.orden) && s.orden.length === N && s.abiertas && typeof s.abiertas === 'object') return s
+    if (s && Array.isArray(s.orden) && s.orden.length === N && s.abiertas && typeof s.abiertas === 'object') return conPrevias(s, previas)
   } catch (e) {}
-  return { orden: revolver(), abiertas: {} }
+  return nuevo(previas)
 }
 export function guardar(id, s) {
   try { localStorage.setItem(KEY(id), JSON.stringify(s)) } catch (e) {}

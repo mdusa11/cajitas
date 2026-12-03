@@ -8,6 +8,7 @@ export const PERSONAS = {
     para: 'Manu',
     de: 'Valeria',
     tema: 'verde',
+    previas: { 7: '2026-12-01', 11: '2026-12-02' },
     carta: 'Este diciembre cada regalito esconde un número, y cada número es una sorpresa. Tú escoges cuál abrir; ni yo sé qué número te va a salir.',
     mensajes: {
       // 3: 'Búscalo en el cajón de tu escritorio',
@@ -17,6 +18,7 @@ export const PERSONAS = {
     para: 'Valeria',
     de: 'Manu',
     tema: 'rojo',
+    previas: { 6: '2026-12-01', 9: '2026-12-02' },
     carta: 'Este diciembre cada regalito esconde un número, y cada número es una sorpresa. Tú escoges cuál abrir; ni yo sé qué número te va a salir.',
     mensajes: {
       // 7: 'Búscalo debajo de tu almohada',

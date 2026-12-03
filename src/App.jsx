@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PERSONAS, PUERTAS, UNA_POR_DIA } from './config.js'
-import { N, cargar, guardar, hoy, fechaCorta, faltante, revolver, cargarSonido, guardarSonido } from './store.js'
+import { N, cargar, nuevo, guardar, hoy, fechaCorta, faltante, revolver, cargarSonido, guardarSonido } from './store.js'
 import { sonidos, setSonido, jingle } from './sound.js'
 import { montarConfeti, explotar, lluvia, fuegos } from './fx.js'
 import Intro from './components/Intro.jsx'
@@ -40,7 +40,7 @@ const ESTRELLAS = Array.from({ length: 16 }, (_, k) => ({ x: (k * 37 + 11) % 100
 
 export default function App() {
   const [persona, setPersona] = useState(null)
-  const [estados, setEstados] = useState(() => Object.fromEntries(PUERTAS.map(id => [id, cargar(id)])))
+  const [estados, setEstados] = useState(() => Object.fromEntries(PUERTAS.map(id => [id, cargar(id, PERSONAS[id].previas)])))
   const [sonido, setSonidoSt] = useState(cargarSonido)
   const [revela, setRevela] = useState(null)
   const [aviso, setAviso] = useState(null)
@@ -105,7 +105,7 @@ export default function App() {
   }
 
   function reiniciar(ids) {
-    setEstados(e => ({ ...e, ...Object.fromEntries(ids.map(id => [id, { orden: revolver(), abiertas: {} }])) }))
+    setEstados(e => ({ ...e, ...Object.fromEntries(ids.map(id => [id, nuevo(PERSONAS[id].previas)])) }))
     history.replaceState(null, '', location.pathname)
     setReinicio(false)
     setAviso({ t: 'Listo', s: 'Los regalos están cerrados otra vez' })
