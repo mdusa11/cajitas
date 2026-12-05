@@ -1,5 +1,5 @@
 export const N = 14
-const KEY = id => `cajitas-v2-${id}`
+const KEY = id => `cajitas-v3-${id}`
 
 export const hoy = () => {
   const d = new Date()
