@@ -1,5 +1,5 @@
 // Personaliza aquí
-export const UNA_POR_DIA = true
+export const UNA_POR_DIA = false
 
 export const PUERTAS = ['manu', 'valeria']
 
